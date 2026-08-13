@@ -1,0 +1,517 @@
+/* ============================================================
+   OTP VERIFICATION PAGE
+============================================================ */
+
+.otp-page {
+  min-height: 100vh;
+  width: 100%;
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(255, 153, 0, 0.08),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(255, 153, 0, 0.06),
+      transparent 35%
+    ),
+    #0b0f14;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+  overflow: hidden;
+
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ============================================================
+   BACKGROUND GLOW
+============================================================ */
+
+.otp-glow {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 153, 0, 0.07);
+
+  filter: blur(100px);
+
+  pointer-events: none;
+}
+
+.otp-glow-one {
+  top: -150px;
+  left: -150px;
+}
+
+.otp-glow-two {
+  bottom: -150px;
+  right: -150px;
+}
+
+/* ============================================================
+   BACK BUTTON
+============================================================ */
+
+.otp-back-button {
+  position: absolute;
+
+  top: 30px;
+  left: 35px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  background: transparent;
+  border: none;
+
+  color: #aab2bd;
+
+  font-size: 14px;
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+}
+
+.otp-back-button:hover {
+  color: #ff9900;
+  transform: translateX(-3px);
+}
+
+/* ============================================================
+   CARD
+============================================================ */
+
+.otp-card {
+  width: 430px;
+  max-width: calc(100% - 40px);
+
+  padding: 42px;
+
+  background: rgba(17, 23, 31, 0.94);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  border-radius: 20px;
+
+  box-shadow:
+    0 25px 80px rgba(0, 0, 0, 0.45),
+    0 0 40px rgba(255, 153, 0, 0.05);
+
+  backdrop-filter: blur(15px);
+
+  position: relative;
+  z-index: 2;
+}
+
+/* ============================================================
+   ICON
+============================================================ */
+
+.otp-icon {
+  width: 65px;
+  height: 65px;
+
+  margin: 0 auto 22px;
+
+  border-radius: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #ff9900;
+
+  background: rgba(255, 153, 0, 0.09);
+
+  border: 1px solid rgba(255, 153, 0, 0.2);
+
+  box-shadow: 0 0 30px rgba(255, 153, 0, 0.08);
+}
+
+/* ============================================================
+   BRAND
+============================================================ */
+
+.otp-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  margin-bottom: 25px;
+}
+
+.otp-brand span {
+  font-size: 27px;
+
+  font-weight: 700;
+
+  color: #ffffff;
+
+  letter-spacing: -1px;
+}
+
+.otp-brand-line {
+  width: 55px;
+  height: 3px;
+
+  background: #ff9900;
+
+  border-radius: 10px;
+
+  transform: skewX(-25deg);
+}
+
+/* ============================================================
+   HEADING
+============================================================ */
+
+.otp-heading {
+  text-align: center;
+
+  margin-bottom: 28px;
+}
+
+.otp-heading p {
+  margin: 0 0 10px;
+
+  color: #ff9900;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+}
+
+.otp-heading h1 {
+  margin: 0 0 12px;
+
+  color: #ffffff;
+
+  font-size: 28px;
+
+  font-weight: 700;
+}
+
+.otp-heading span {
+  display: block;
+
+  color: #8e98a5;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+/* ============================================================
+   EMAIL DISPLAY
+============================================================ */
+
+.otp-email {
+  margin-bottom: 22px;
+
+  padding: 13px 15px;
+
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.035);
+
+  border: 1px solid rgba(255, 255, 255, 0.07);
+
+  color: #aeb7c2;
+
+  font-size: 13px;
+
+  text-align: center;
+}
+
+.otp-email strong {
+  color: #ffffff;
+}
+
+/* ============================================================
+   OTP INPUT
+============================================================ */
+
+.otp-input-label {
+  display: block;
+
+  margin-bottom: 9px;
+
+  color: #d9dee5;
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+.otp-input-wrapper {
+  display: flex;
+  align-items: center;
+
+  height: 58px;
+
+  padding: 0 15px;
+
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.035);
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  transition: 0.25s ease;
+}
+
+.otp-input-wrapper:focus-within {
+  border-color: rgba(255, 153, 0, 0.65);
+
+  box-shadow:
+    0 0 0 3px rgba(255, 153, 0, 0.08),
+    0 0 25px rgba(255, 153, 0, 0.06);
+}
+
+.otp-input-wrapper svg {
+  color: #737e8c;
+
+  flex-shrink: 0;
+}
+
+.otp-input-wrapper input {
+  width: 100%;
+
+  margin-left: 12px;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: #ffffff;
+
+  font-size: 22px;
+
+  font-weight: 600;
+
+  letter-spacing: 8px;
+
+  text-align: center;
+}
+
+.otp-input-wrapper input::placeholder {
+  color: #5f6874;
+
+  font-size: 14px;
+
+  letter-spacing: 0;
+}
+
+.otp-input-wrapper input::-webkit-outer-spin-button,
+.otp-input-wrapper input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ============================================================
+   ERROR
+============================================================ */
+
+.otp-error {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  margin-top: 10px;
+
+  padding: 10px 12px;
+
+  border-radius: 8px;
+
+  background: rgba(255, 70, 70, 0.08);
+
+  border: 1px solid rgba(255, 70, 70, 0.18);
+
+  color: #ff8585;
+
+  font-size: 12px;
+}
+
+/* ============================================================
+   SUCCESS
+============================================================ */
+
+.otp-success {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  margin-top: 10px;
+
+  padding: 10px 12px;
+
+  border-radius: 8px;
+
+  background: rgba(55, 200, 120, 0.08);
+
+  border: 1px solid rgba(55, 200, 120, 0.18);
+
+  color: #72dfa4;
+
+  font-size: 12px;
+}
+
+/* ============================================================
+   VERIFY BUTTON
+============================================================ */
+
+.otp-submit {
+  width: 100%;
+
+  height: 50px;
+
+  margin-top: 22px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: #ff9900;
+
+  color: #111820;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  transition: 0.25s ease;
+}
+
+.otp-submit:hover:not(:disabled) {
+  background: #ffad32;
+
+  box-shadow:
+    0 8px 25px rgba(255, 153, 0, 0.2);
+}
+
+.otp-submit:disabled {
+  opacity: 0.65;
+
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   SPINNER
+============================================================ */
+
+.otp-spinner {
+  animation: otp-spin 1s linear infinite;
+}
+
+@keyframes otp-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================================
+   RESEND
+============================================================ */
+
+.otp-resend {
+  margin-top: 20px;
+
+  text-align: center;
+
+  color: #7f8996;
+
+  font-size: 13px;
+}
+
+.otp-resend button {
+  margin-left: 5px;
+
+  border: none;
+
+  background: transparent;
+
+  color: #ff9900;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.otp-resend button:hover {
+  text-decoration: underline;
+}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+
+.otp-footer {
+  margin-top: 28px;
+
+  padding-top: 20px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+
+  text-align: center;
+
+  color: #59636f;
+
+  font-size: 10px;
+
+  letter-spacing: 1.2px;
+}
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 600px) {
+  .otp-card {
+    padding: 30px 22px;
+  }
+
+  .otp-heading h1 {
+    font-size: 24px;
+  }
+
+  .otp-back-button {
+    top: 20px;
+    left: 20px;
+  }
+
+  .otp-input-wrapper input {
+    font-size: 19px;
+    letter-spacing: 6px;
+  }
+}
